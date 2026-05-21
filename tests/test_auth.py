@@ -35,9 +35,9 @@ def test_hash_password_special_chars():
 
 
 def test_hash_password_long():
-    """Test password hashing with long password."""
-    pwd = "a" * 100
+    """Test password hashing — bcrypt supports up to 72 bytes."""
+    pwd = "a" * 72  # bcrypt hard limit is 72 bytes
     hashed = hash_password(pwd)
-    
+
     assert verify_password(pwd, hashed) is True
-    assert verify_password("a" * 99, hashed) is False
+    assert verify_password("a" * 71, hashed) is False
